@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK CASE | Hotel Mystery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d13;--panel:#111923;--panel2:#172230;--line:#263647;--text:#e9f0f7;--muted:#9aabba;--gold:#d6aa58;--red:#d65b5b;--green:#6bc49a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2b3c 0%,#090d13 55%);color:var(--text);font-family:Inter,'Noto Sans Sinhala',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:11px 15px;color:var(--text);background:#1b2938;transition:.2s}button:hover{border-color:var(--gold);transform:translateY(-1px)}button.primary{background:var(--gold);color:#151515;border-color:var(--gold);font-weight:800}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+header{padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080c12aa;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.logo{font-weight:900;letter-spacing:4px;font-size:20px}.logo span{color:var(--gold)}.tag{font-size:11px;color:var(--muted);letter-spacing:2px}
+main{max-width:1120px;margin:34px auto;padding:0 20px 60px}.hero{padding:35px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#172433ee,#0f1721ee),repeating-linear-gradient(135deg,transparent,transparent 10px,#ffffff05 11px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d6aa5828;border-radius:50%;right:-60px;top:-80px;box-shadow:0 0 0 28px #d6aa5808,0 0 0 58px #d6aa5805}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(32px,6vw,58px);margin:12px 0 8px;letter-spacing:3px}.hero p{color:#b7c5d3;max-width:680px;line-height:1.8;margin-bottom:22px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:30px;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px;margin-top:20px}.side,.content,.card{background:linear-gradient(145deg,#121c27,#0e151e);border:1px solid var(--line);border-radius:15px}
+.side{padding:14px;height:max-content}.navbtn{width:100%;text-align:left;margin:4px 0;background:transparent;border-color:transparent;color:#b7c5d3}.navbtn.active{background:#243345;border-color:#3a4c60;color:white}.navbtn small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.content{padding:24px;min-height:430px}.section-title{font-size:23px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{padding:16px}.card h3{font-size:15px;margin:0 0 8px}.card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}.evidence{display:flex;gap:12px;align-items:flex-start}.symbol{font-size:25px;background:#263546;border-radius:10px;padding:10px}.found{border-color:#426b5b}.found .symbol{background:#1d4538}.label{font-size:10px;color:var(--gold);letter-spacing:1.5px;font-weight:800;margin-bottom:7px}
+.statement{padding:15px;border-left:3px solid var(--gold);background:#192432;border-radius:0 10px 10px 0;margin:10px 0;color:#d7e1eb;line-height:1.8;font-size:14px}
+.clue{display:flex;justify-content:space-between;gap:12px;align-items:center}.clue button{white-space:nowrap}
+input,textarea,select{background:#0b121a;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text);font:inherit;width:100%;margin:7px 0 12px}
+.option{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;line-height:1.6}.option.selected{border-color:var(--gold);background:#382e1d}.notice{padding:13px;border-radius:10px;background:#1a2935;color:#b8c8d6;line-height:1.7;font-size:13px;margin:14px 0}.success{border:1px solid #3d745c;background:#13291f;color:#b8ead1}.danger{border:1px solid #795151;background:#2b191b;color:#efc1c1}
+.progress{height:6px;background:#253343;border-radius:10px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+footer{text-align:center;color:#627384;font-size:11px;padding:24px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr)}.navbtn{font-size:12px}.hero{padding:24px}.content{padding:18px}header{padding:17px 20px}}
+.ph{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:10px;display:block;margin-bottom:12px;cursor:zoom-in}.hero .ph{max-height:260px;margin-top:20px}
+#zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:20px}#zoom img{width:min(900px,100%);max-height:90vh;object-fit:contain}
+#hintbox{margin-top:22px;border-top:1px dashed var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header><div><div class="logo">DARK <span>CASE</span></div><div class="tag">INVESTIGATION FILES • CASE 001</div></div><div class="tag">DETECTIVE MODE</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">CASE FILE 001 / MEDIUM</div>
+<h1>THE LAST CHECK-IN</h1>
+<p>නිහඬ හෝටලයක සිදුවූ අභිරහස් මරණයක්. කාමරය, සාක්ෂි සහ සැකකරුවන්ගේ ප්‍රකාශ අතර සැඟවුණු සත්‍යය සොයාගන්න. සෑම තීරණයක්ම වැදගත්.</p>
+<button class="primary" onclick="show('overview')">විමර්ශනය ආරම්භ කරන්න →</button>
+<img class="ph" data-n="hotel" alt="Silver Lake Hotel" src="images/hotel.jpg" onerror="this.onerror=null;this.src='images/hotel.svg'">
+<div class="stats"><span class="pill">📍 ස්ථානය: Silver Lake Hotel</span><span class="pill">🧩 අපහසුතාව: Medium</span><span class="pill">🔎 සාක්ෂි 6ක්</span><span class="pill">👥 සැකකරුවන් 4ක්</span></div>
+</section>
+<div class="layout">
+<aside class="side">
+<button class="navbtn active" data-page="overview" onclick="show('overview')">▣ නඩුවේ විස්තර<small>Case briefing</small></button>
+<button class="navbtn" data-page="scene" onclick="show('scene')">⌕ සිද්ධි ස්ථානය<small>Scene investigation</small></button>
+<button class="navbtn" data-page="suspects" onclick="show('suspects')">♙ සැකකරුවන්<small>Suspect statements</small></button>
+<button class="navbtn" data-page="board" onclick="show('board')">⌗ සාක්ෂි පුවරුව<small>Evidence board</small></button>
+<button class="navbtn" data-page="time" onclick="show('time')">◷ කාල රේඛාව<small>Timeline &amp; notes</small></button>
+<button class="navbtn" data-page="deduction" onclick="show('deduction')">⚖ අවසන් තීරණය<small>Final deduction</small></button>
+</aside>
+<section class="content" id="content"></section>
+</div>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<footer>DARK CASE • FICTIONAL DETECTIVE MYSTERY • CASE 001</footer>
+<script>
+const evidence=[
+{id:'key',name:'අමතර යතුර',icon:'🗝️',desc:'Reception ලොග් පොතේ 204 කාමරයට අමතර යතුරක් නිකුත් කළ බව සටහන්. එය ආපසු ලැබුණු වේලාව හිස්ව ඇත.'},
+{id:'glass',name:'වතුර වීදුරුව',icon:'🥛',desc:'මේසය මත වීදුරු දෙකක් තිබේ. එකක් භාවිත කර ඇති අතර අනෙක පිරිසිදුයි. මෙය අමුත්තෙකු පැමිණි බවට ඉඟියකි.'},
+{id:'note',name:'කඩදාසි සටහන',icon:'📝',desc:'“පරණ ගිණුම ගැන අද රෑ කතා කරමු” යනුවෙන් ලියා ඇත. අත්අකුරු හඳුනාගැනීමට තවමත් නොහැක.'},
+{id:'log',name:'Reception සටහන',icon:'📒',desc:'රාත්‍රී 9.10ට එක් අමුත්තෙක් 204 කාමරය ගැන විමසා ඇත. නම ලියා නැත.'},
+{id:'clock',name:'නැවතුණු ඔරලෝසුව',icon:'🕰️',desc:'කාමරයේ ඔරලෝසුව 9.20ට නතර වී ඇත. නමුත් එය බිම වැටී තිබූ නිසා වේලාව නිශ්චිත සාක්ෂියක් නොවේ.'},
+{id:'receipt',name:'කැෆේ රිසිට්පත',icon:'🧾',desc:'හෝටලයේ කැෆේ එකෙන් 9.05ට තේ දෙකක් මිලදී ගෙන ඇත. රිසිට්පතේ අංකය 17.'}
+];
+const suspects=[
+{img:'nadisha',ev:'key',reply:'“ඔව්... යතුර මම දුන්නා. කාටද කියලා කියන්න බැහැ. ආපසු ලැබුණු වේලාව මම ලිව්වේ නැහැ.”',name:'නදීෂා – Receptionist',role:'හෝටලයේ රාත්‍රී සේවිකාව',statement:'“මම 9.00 සිට 9.30 දක්වා Reception එකේ හිටියා. අමතර යතුරක් දුන්නාද කියලා හරියට මතක නැහැ.”',detail:'යතුරු ලොග් පොත ඇයගේ භාරයේ තිබුණි.'},
+{img:'ruwan',ev:'note',reply:'“මතභේදයක් තිබුණා තමයි. ඒත් ඒ අත්අකුරු මගේ නෙවෙයි.”',name:'රුවන් – ව්‍යාපාරික හවුල්කරු',role:'කවිඳුගේ හිටපු හවුල්කරු',statement:'“ගිණුම ගැන කතා කරන්න මම හවස ආවා. 9.00ට කලින් හෝටලයෙන් ගියා.”',detail:'ඔහු හා කවිඳු අතර මුදල් මතභේදයක් තිබුණි.'},
+{img:'sahan',ev:'receipt',reply:'“තේ දෙක ගත්තේ Reception පැත්තෙන් ආපු කෙනෙක්. Lobby එකෙන් කොහෙට ගියාද දන්නේ නැහැ.”',name:'සහන් – කැෆේ සේවකයා',role:'හෝටල් කැෆේ සේවකයා',statement:'“9.05ට තේ දෙකක් අරගෙන ගියේ කාමරයට නොව Lobby එකට. කවුද ගත්තේ කියලා මට මතක නැහැ.”',detail:'රිසිට්පතේ අංකය 17 ඔහුගේ කවුන්ටරයෙන් නිකුත් විය.'},
+{img:'malin',ev:'log',reply:'“9.10ට පඩිපෙළ ළඟ කෙනෙක් හිටියා. ඒ වෙලාවේ Reception මේසය හිස්.”',name:'මලින් – ආරක්ෂක නිලධාරියා',role:'රාත්‍රී ආරක්ෂක නිලධාරියා',statement:'“9.10ට මම Lobby එකේ හිටියා. කෙනෙක් පඩිපෙළ පැත්තට යනවා දැක්කා. මුහුණ පැහැදිලිව දැක්කේ නැහැ.”',detail:'ඔහුගේ සටහනේ 9.10 වේලාව සඳහන්ය.'}
+];
+let found=new Set(), asked=new Set(), chosen=null, proof='', notes='', hints={};
+try{const d=JSON.parse(localStorage.getItem('darkcase'));if(d){found=new Set(d.f);asked=new Set(d.a);({chosen,proof,notes,hints}=d)}}catch(e){}
+const H={overview:['පටන් ගන්න තැන ගැන හිතන්න.','සිද්ධි ස්ථානයට යන්න.','සාක්ෂි 6ම පරීක්ෂා කර, පසුව සැකකරුවන් ප්‍රශ්න කරන්න.'],
+scene:['හැම දෙයක්ම පරීක්ෂා කරන්න.','කාමරයට තවත් කෙනෙක් ආවද?','වීදුරු, රිසිට්පත සහ යතුර ගැන අවධානය දෙන්න.'],
+suspects:['ප්‍රකාශ සාක්ෂි එක්ක සසඳන්න.','එක් එක් කෙනාට අදාළ සාක්ෂිය පෙන්වන්න.','නදීෂා–යතුර, රුවන්–සටහන, සහන්–රිසිට්පත, මලින්–Reception සටහන.'],
+board:['වේලාවන් බලන්න.','කාමරයට ඇතුළු විය හැක්කේ කාටද?','අගුළු දැමූ කාමරයක් සහ අමතර යතුරක්...'],
+time:['9.00–9.30 අතර කවුද කොහෙද හිටියේ?','Reception මේසය ගැන කවුරු මොනවද කියන්නේ?','තමන් එතැන හිටියා කියන කෙනාගේ කතාව මලින්ගේ පිළිතුරත් එක්ක සසඳන්න.'],
+deduction:['යතුර ගැන වගකිව යුත්තේ කවුද?','“මතක නැහැ” කියන්නේ කවුද?','නදීෂා + අමතර යතුර.']};
+function save(){try{localStorage.setItem('darkcase',JSON.stringify({f:[...found],a:[...asked],chosen,proof,notes,hints}))}catch(e){}}
+function pic(n,alt){return `<img class="ph" data-n="${n}" alt="${alt}" src="images/${n}.jpg" onerror="this.onerror=null;this.src='images/${n}.svg'">`}
+function hintUI(p){const n=hints[p]||0;return `<div id="hintbox">${H[p].slice(0,n).map((h,i)=>`<div class="notice">💡 ඉඟිය ${i+1}: ${h}</div>`).join('')}${n<3?`<button onclick="hint('${p}')">${n?'තව ඉඟියක් පෙන්වන්න':'ඉඟියක් ඕනද?'} (${n}/3)</button>`:''}</div>`}
+function hint(p){hints[p]=(hints[p]||0)+1;show(p)}
+function present(i,el){if(el.value===suspects[i].ev){asked.add(i);show('suspects')}else if(el.value){el.options[0].text='ඒකට පිළිතුරක් නැහැ. වෙන එකක් උත්සාහ කරන්න.';el.value=''}}
+document.addEventListener('click',e=>{if(e.target.classList.contains('ph')){const z=document.getElementById('zoom');z.firstChild.src=e.target.src;z.style.display='grid'}});
+function show(page){
+document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+const c=document.getElementById('content');
+if(page==='overview') c.innerHTML=`<div class="label">MISSION BRIEFING</div><h2 class="section-title">නඩුවේ පසුබිම</h2><p class="sub">Silver Lake Hotel හි 204 කාමරයේ සිටි ව්‍යාපාරික කවිඳු පෙරේරා උදෑසන හෝටල් කාර්ය මණ්ඩලයට සිහිසුන්ව හමුවී පසුව මියගොස් ඇති බව වාර්තා විය. මෙම ක්‍රීඩාවේ සිදුවීම සම්පූර්ණයෙන්ම ප්‍රබන්ධයකි; ඔබේ කාර්යය වන්නේ සාක්ෂි මත පදනම්ව සිදුවූ දේ තේරුම් ගැනීමයි.</p><div class="statement">“කාමරය ඇතුළතින් අගුළු දමා තිබුණා. ඒත් කාමරයේ තිබුණු දේවල් කතාව වෙනස් කරනවා...” — ප්‍රධාන විමර්ශන නිලධාරී</div><div class="cards"><div class="card"><div class="label">VICTIM</div><h3>කවිඳු පෙරේරා</h3><p>ව්‍යාපාරිකයෙක්. පසුගිය දින කිහිපයේදී පැරණි ගිණුමක් සම්බන්ධයෙන් කිහිපදෙනෙකු සමඟ මතභේදයක් තිබූ බව කියවේ.</p></div><div class="card"><div class="label">LOCATION</div><h3>Silver Lake Hotel</h3><p>නගරයෙන් පිටත පිහිටි නිහඬ හෝටලයක්. Lobby, කැෆේ සහ කාමර 204 ප්‍රධාන ස්ථාන වේ.</p></div></div>`;
+if(page==='scene') c.innerHTML=`<div class="label">SCENE INVESTIGATION</div><h2 class="section-title">කාමරය 204 – සාක්ෂි සොයන්න</h2><p class="sub">එක් එක් සාක්ෂිය පරීක්ෂා කර ඔබේ Evidence Board එකට එකතු කරන්න.</p><div class="cards">${evidence.map(e=>`<div class="card ${found.has(e.id)?'found':''}">${found.has(e.id)?pic(e.id,e.name):''}<div class="evidence"><div><h3>${e.icon} ${e.name}</h3><p>${found.has(e.id)?e.desc:'මෙම ස්ථානය තවම පරීක්ෂා කර නැත.'}</p></div></div><button style="margin-top:13px;width:100%" ${found.has(e.id)?'disabled':''} onclick="collect('${e.id}')">${found.has(e.id)?'✓ එකතු කර ඇත':'පරීක්ෂා කරන්න'}</button></div>`).join('')}</div><div class="progress"><span style="width:${found.size/6*100}%"></span></div><p class="sub">${found.size} / 6 සාක්ෂි එකතු කර ඇත</p>`;
+if(page==='suspects') c.innerHTML=`<div class="label">INTERROGATION ROOM</div><h2 class="section-title">සැකකරුවන්ගේ ප්‍රකාශ</h2><p class="sub">ප්‍රකාශ කියවා ඒවා සාක්ෂි සමඟ සසඳන්න. කෙනෙකුගේ කතාවේ නොගැළපීමක් තිබේද?</p>${suspects.map((s,i)=>`<div class="card" style="margin-bottom:12px"><div class="label">SUSPECT 0${i+1}</div><div style="max-width:220px">${pic(s.img,s.name)}</div><h3>${s.name}</h3><p>${s.role}</p><div class="statement">${s.statement}</div><p><b>විමර්ශන සටහන:</b> ${s.detail}</p>${asked.has(i)?`<div class="statement">${s.reply}</div>`:`<select aria-label="සාක්ෂියක් පෙන්වන්න" onchange="present(${i},this)"><option value="">සාක්ෂියක් පෙන්වා ප්‍රශ්න කරන්න...</option>${evidence.filter(e=>found.has(e.id)).map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}</select>`}</div>`).join('')}`;
+if(page==='board') c.innerHTML=`<div class="label">EVIDENCE BOARD</div><h2 class="section-title">ඔබ එකතු කළ සාක්ෂි</h2><p class="sub">සාක්ෂි අතර සම්බන්ධතා ඔබම සොයාගන්න. තවම සොයා නොගත් සාක්ෂි මෙහි නොපෙන්වයි.</p><div class="cards">${evidence.filter(e=>found.has(e.id)).map(e=>`<div class="card found">${pic(e.id,e.name)}<div class="evidence"><div><h3>${e.icon} ${e.name}</h3><p>${e.desc}</p></div></div></div>`).join('')||'<div class="notice">තවම සාක්ෂි එකතු කර නැත. සිද්ධි ස්ථානයට ගොස් පරීක්ෂා කරන්න.</div>'}</div>`;
+if(page==='time') c.innerHTML=`<h2 class="section-title">කාල රේඛාව</h2>${[['receipt','21.05 – කැෆේ එකෙන් තේ දෙකක්'],['log','21.10 – කෙනෙක් 204 ගැන විමසයි'],['clock','21.20 – ඔරලෝසුව නතර වූ වේලාව']].map(t=>`<div class="statement">${found.has(t[0])?t[1]:'??? – තවම සොයා නැත'}</div>`).join('')}<h3>මගේ සටහන්</h3><textarea rows="6" oninput="notes=this.value;save()">${notes.replace(/</g,'&lt;')}</textarea>`;
+if(page==='deduction') c.innerHTML=`<div class="label">FINAL DEDUCTION</div><h2 class="section-title">ඔබේ අවසන් තීරණය</h2><p class="sub">සාක්ෂි සහ ප්‍රකාශ සසඳා සිදුවීමට වඩාත්ම ගැළපෙන සැකකරු තෝරන්න. හදිසි නොවී සියලු තොරතුරු සලකා බලන්න.</p><div class="notice">සම්පූර්ණ විමර්ශනය සඳහා සාක්ෂි 6ම එකතු කිරීම නිර්දේශ කරමු. දැනට එකතු කර ඇත්තේ ${found.size}/6යි.</div><h3>ඔබට වඩාත් සැක සහිත පුද්ගලයා කවුද?</h3><div id="choices">${suspects.map((s,i)=>`<button class="option ${chosen===i?'selected':''}" onclick="choose(${i})">${s.name}</button>`).join('')}</div><h3>ඇයගේ හෝ ඔහුගේ කතාව බිඳ දමන ප්‍රධාන සාක්ෂිය?</h3><select onchange="proof=this.value"><option value="">තෝරන්න...</option>${evidence.filter(e=>found.has(e.id)).map(e=>`<option value="${e.id}" ${proof===e.id?'selected':''}>${e.name}</option>`).join('')}</select><button class="primary" onclick="submitAnswer()">අවසන් තීරණය ඉදිරිපත් කරන්න</button><div id="result"></div>`;
+c.insertAdjacentHTML('beforeend',hintUI(page));save();
+}
+function collect(id){found.add(id);show('scene')}
+function choose(i){chosen=i;show('deduction')}
+function submitAnswer(){
+const r=document.getElementById('result');const used=Object.values(hints).reduce((a,b)=>a+b,0);
+if(chosen===null){r.innerHTML='<div class="notice danger">පළමුව සැකකරුවෙකු තෝරන්න.</div>';return}
+if(found.size<6){r.innerHTML='<div class="notice danger">තීරණයට පෙර සාක්ෂි 6ම එකතු කරන්න.</div>';return}
+if(chosen===0&&proof==='key'){r.innerHTML=`<div class="notice success"><b>නඩුව විසඳුණා! 🎉</b><br>ඔබ සාක්ෂි අතර සම්බන්ධය නිවැරදිව හඳුනාගත්තා. නදීෂාගේ ප්‍රකාශය සහ යතුරු ලොග් සටහන අතර නොගැළපීම ප්‍රධාන ඉඟියයි. අමතර යතුර නිකුත් කිරීම සහ එය ආපසු ලැබුණු සටහනක් නොමැති වීම ඇයගේ කතාව ප්‍රශ්නකාරී කරයි. තේ දෙකේ රිසිට්පත සහ දෙවැනි වීදුරුවෙන් කාමරයට තවත් අයෙකු පැමිණි බව පෙනේ. නඩුවේ ප්‍රධාන සැකකාරිය නදීෂායි.<br><br><b>විමර්ශන ශ්‍රේණිය:</b> ${!used?'S+ — Master Detective':used<=3?'A — Skilled Detective':'B — Case Solved'}<br>භාවිත කළ ඉඟි: ${used}</div><button onclick="resetGame()">නැවත ක්‍රීඩා කරන්න</button>`}
+else r.innerHTML='<div class="notice danger"><b>තවමත් සම්පූර්ණයෙන් ගැළපෙන්නේ නැහැ.</b><br>ඔබ තෝරාගත් පුද්ගලයාගේ ප්‍රකාශය සාක්ෂි සමඟ නැවත සසඳන්න.</div>';
+}
+function resetGame(){found.clear();asked.clear();chosen=null;proof='';notes='';hints={};show('overview')}
+show('overview');
+</script>
+</body>
+</html>
